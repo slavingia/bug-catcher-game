@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://beetle_scene"]
+
+[ext_resource type="Script" path="res://scripts/Bug.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/svg/beetle.svg" id="2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 22.0
+
+[node name="Beetle" type="Node2D"]
+script = ExtResource("1")
+bug_type = "beetle"
+speed = 70.0
+difficulty = 0.7
+points = 30
+ability_granted = "shield"
+ability_ammo = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+
+[node name="Hitbox" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="MoveTimer" type="Timer" parent="."]
+wait_time = 2.5
+autostart = true

@@ -1,0 +1,17 @@
+res://scenes/Player.tscn
+res://scenes/Spear.tscn
+res://scenes/Web.tscn
+res://scenes/bugs/Ant.tscn
+res://scenes/bugs/Bee.tscn
+res://scenes/bugs/Beetle.tscn
+res://scenes/bugs/Butterfly.tscn
+res://scenes/bugs/Dragonfly.tscn
+res://scenes/bugs/Fly.tscn
+res://scenes/bugs/Ladybug.tscn
+res://scenes/bugs/Mosquito.tscn
+res://scenes/bugs/Spider.tscn
+res://scripts/Player.gd
+res://scripts/Spear.gd
+res://scripts/Web.gd
+res://scripts/AnimatedBug.gd
+res://scripts/Bug.gd

@@ -1,0 +1,57 @@
+72322a848ab928aa5c89f0cb78209805
+::res://::1767700304
+export_presets.cfg::TextFile::-1::1767613016::0::1::::<><><>0<>0<><>::
+icon.png::CompressedTexture2D::317233::1767613245::1767615638::1::::<><><>0<>0<>526bb743e388129099b90cbfa78ea1f8<>res://.godot/imported/icon.png-487276ed1e3a0c39cad0279d744ee560.ctex::
+QUICKSTART.md::TextFile::-1::1767613273::0::1::::<><><>0<>0<><>::
+README.md::TextFile::-1::1767617139::0::1::::<><><>0<>0<><>::
+::res://assets/::1767612778
+::res://assets/sounds/::1767612778
+::res://assets/sprites/::1767700525
+Bumble Bee Sprite Sheet.json::JSON::-1::1767616860::0::1::::<><><>0<>0<><>::
+Bumble Bee Sprite Sheet.png::CompressedTexture2D::1403909549488975133::1767616856::1767616994::1::::<><><>0<>0<>7d455531f58ec2d10d29d694d82d8c0c<>res://.godot/imported/Bumble Bee Sprite Sheet.png-846074604161f6a3050361c17e363ccf.ctex::
+Dragonfly Sprite Sheet.png::CompressedTexture2D::240900328661345812::1767616790::1767616994::1::::<><><>0<>0<>2591804cd0e8a58c9814db80b7e19d7d<>res://.godot/imported/Dragonfly Sprite Sheet.png-8e561e99a0e6cc9400ac1fa6d8bd7390.ctex::
+ItemsInsectA.png::CompressedTexture2D::4880680687700530811::1767616747::1767616994::1::::<><><>0<>0<>d8d2cc27e60bcc4d10e9fd972ac8f886<>res://.godot/imported/ItemsInsectA.png-701744370a928d1953e039e8c38d737e.ctex::
+::res://assets/sprites/svg/::1767700639
+ant.svg::CompressedTexture2D::7558804694280223126::1767700533::1767700763::1::::<><><>0<>0<>58323888115b3ad2d2846e0176de6dba<>res://.godot/imported/ant.svg-bfdeaf073dbc0bf22f21220ade776f62.ctex::
+bee.svg::CompressedTexture2D::3817381847381213709::1767700543::1767700763::1::::<><><>0<>0<>8777c13d4e23a6cedc33f8effb1658d7<>res://.godot/imported/bee.svg-5c1341186beae3443c4dbfae3ce73b4f.ctex::
+beetle.svg::CompressedTexture2D::9165708155560169009::1767700582::1767700763::1::::<><><>0<>0<>4232767c3af6e9e36fc9cd87dcde0eb6<>res://.godot/imported/beetle.svg-b82fb0a565084b3b02f061225b71894c.ctex::
+butterfly.svg::CompressedTexture2D::2694948957255727557::1767700561::1767700763::1::::<><><>0<>0<>4a5510a33743b716af36e65c4e17ee59<>res://.godot/imported/butterfly.svg-060cbabbc06a246383557faddea1bc89.ctex::
+dragonfly.svg::CompressedTexture2D::8344262270050795565::1767700572::1767700763::1::::<><><>0<>0<>0e94b88edb257adf46f1a571b7cfee0e<>res://.godot/imported/dragonfly.svg-d8f0878dfdc099ba31bed43e8b6cdf38.ctex::
+fly.svg::CompressedTexture2D::6684555702542432086::1767700525::1767700763::1::::<><><>0<>0<>9fac64725fe6ff0e33de99eb46834c1f<>res://.godot/imported/fly.svg-d07da267ae5e1979abb2cc3be3685835.ctex::
+ladybug.svg::CompressedTexture2D::116616104269044392::1767700593::1767700763::1::::<><><>0<>0<>ad65df59fab43669a2af994e4b0021ac<>res://.godot/imported/ladybug.svg-4d38fbf25f4301a1440de2ab4f6d317c.ctex::
+mosquito.svg::CompressedTexture2D::7979517958635878317::1767700603::1767700763::1::::<><><>0<>0<>05e81488945d837eccf59111816f022a<>res://.godot/imported/mosquito.svg-688a40c38d091f1d2ef0351f9a1e0531.ctex::
+net.svg::CompressedTexture2D::5176315337821065891::1767700632::1767700763::1::::<><><>0<>0<>0dc1bd7b97c07fec3a3688f851ec38b2<>res://.godot/imported/net.svg-e33e286d76ff5430aff214dad3f2c8dd.ctex::
+player.svg::CompressedTexture2D::7958746485686175288::1767700639::1767700763::1::::<><><>0<>0<>05066ef5ea04bb4d0453f9d73b11c4d3<>res://.godot/imported/player.svg-a43afaccf54a4991abd210903a4cb6ac.ctex::
+spear.svg::CompressedTexture2D::1301794692733968191::1767700616::1767700763::1::::<><><>0<>0<>baafa03509eff06a19331c7c8f37f5ba<>res://.godot/imported/spear.svg-6db62a5677951d223741d26f698efeae.ctex::
+spider.svg::CompressedTexture2D::6854060189276736995::1767700552::1767700763::1::::<><><>0<>0<>485b95b8de6ddfe7801ca701178d5d76<>res://.godot/imported/spider.svg-1c41cb617c76f2cfb89abd746e57b0ca.ctex::
+web.svg::CompressedTexture2D::338609832898454346::1767700625::1767700763::1::::<><><>0<>0<>755a6526e4744d2ec29c49293c3d7aeb<>res://.godot/imported/web.svg-18991625f3596d016b84d58fbe084ced.ctex::
+::res://exported/::1767617036
+index.apple-touch-icon.png::CompressedTexture2D::1395399025365489030::1767617036::1767616309::1::::<><><>0<>0<>bf4abc1a22ac81b0ed210d84e7f7f34a<>res://.godot/imported/index.apple-touch-icon.png-ff5543e0e8ae098a76510fc8903c9cdd.ctex::
+index.icon.png::CompressedTexture2D::8055468525180202290::1767617036::1767616309::1::::<><><>0<>0<>c8d3fa0dbdf9b9c7b30644971bef9ca1<>res://.godot/imported/index.icon.png-95418aa8898856fd3ab28586eddfe6e2.ctex::
+index.png::CompressedTexture2D::1762546191978594780::1767617036::1767616309::1::::<><><>0<>0<>6d0a13ef52c18ac238fce6760b1ff149<>res://.godot/imported/index.png-e7b95dc5c14e458e5d4727edb9dbb7c4.ctex::
+::res://scenes/::1767617203
+Flower.tscn::PackedScene::-1::1767616823::0::1::::<><><>0<>0<><>::res://scripts/Flower.gd
+Main.tscn::PackedScene::-1::1767617203::0::1::::<><><>0<>0<><>::res://scripts/Main.gd<>res://scripts/MultiplayerManager.gd<>res://scripts/UI.gd
+Player.tscn::PackedScene::-1::1767700701::0::1::::<><><>0<>0<><>::res://scripts/Player.gd
+Spear.tscn::PackedScene::-1::1767700691::0::1::::<><><>0<>0<><>::res://scripts/Spear.gd
+Web.tscn::PackedScene::-1::1767700694::0::1::::<><><>0<>0<><>::res://scripts/Web.gd
+::res://scenes/bugs/::1767617243
+Ant.tscn::PackedScene::-1::1767700654::0::1::::<><><>0<>0<><>::res://scripts/Bug.gd
+Bee.tscn::PackedScene::-1::1767700658::0::1::::<><><>0<>0<><>::res://scripts/AnimatedBug.gd<>uid://uacgkb1o1gvl::::res://assets/sprites/Bumble Bee Sprite Sheet.png
+Beetle.tscn::PackedScene::-1::1767700674::0::1::::<><><>0<>0<><>::res://scripts/Bug.gd
+Butterfly.tscn::PackedScene::-1::1767700666::0::1::::<><><>0<>0<><>::res://scripts/Bug.gd
+Dragonfly.tscn::PackedScene::-1::1767700670::0::1::::<><><>0<>0<><>::res://scripts/AnimatedBug.gd<>uid://doxuf02ljmj1::::res://assets/sprites/Dragonfly Sprite Sheet.png
+Fly.tscn::PackedScene::-1::1767700649::0::1::::<><><>0<>0<><>::res://scripts/Bug.gd
+Ladybug.tscn::PackedScene::-1::1767700679::0::1::::<><><>0<>0<><>::res://scripts/Bug.gd
+Mosquito.tscn::PackedScene::-1::1767700682::0::1::::<><><>0<>0<><>::res://scripts/Bug.gd
+Spider.tscn::PackedScene::-1::1767700662::0::1::::<><><>0<>0<><>::res://scripts/Bug.gd
+::res://scripts/::1767700305
+AnimatedBug.gd::GDScript::6388210569563987771::1767617243::0::1::::<>Node2D<><>0<>0<><>::
+Bug.gd::GDScript::3046257569557604140::1767616910::0::1::::<>Node2D<><>0<>0<><>::
+Flower.gd::GDScript::5064498896176908470::1767616852::0::1::::<>Node2D<><>0<>0<><>::
+Main.gd::GDScript::3351662771783724730::1767616809::0::1::::<>Node2D<><>0<>0<><>::
+MultiplayerManager.gd::GDScript::8987060199756796978::1767612875::0::1::::<>Node<><>0<>0<><>::
+Player.gd::GDScript::2737167798344270702::1767700742::0::1::::<>CharacterBody2D<><>0<>0<><>::
+Spear.gd::GDScript::8453495511042036614::1767700752::0::1::::<>Area2D<><>0<>0<><>::
+UI.gd::GDScript::5799836395246267123::1767617217::0::1::::<>CanvasLayer<><>0<>0<><>::
+Web.gd::GDScript::8348705925225295344::1767616867::0::1::::<>Area2D<><>0<>0<><>::
