@@ -23,6 +23,7 @@ var hover_offset: float = 0.0
 var wing_timer: float = 0.0
 var base_sprite_scale: Vector2 = Vector2.ONE
 var current_height: float = 0.0
+var buzz_timer: float = 0.0
 
 func _ready():
 	hitbox.add_to_group("bugs")
@@ -81,6 +82,13 @@ func _physics_process(delta: float):
 			pollination_timer = 0.0
 			check_for_flowers()
 
+	# Occasional buzz sound (random interval 2-5 seconds)
+	buzz_timer -= delta
+	if buzz_timer <= 0:
+		buzz_timer = randf_range(2.0, 5.0)
+		if randf() < 0.3:  # 30% chance to actually buzz
+			SFXManager.play_buzz()
+
 func update_perspective(wing_scale: float):
 	# Get depth scale based on Y position
 	var depth_scale = DepthManager.get_scale_for_y(global_position.y)
@@ -110,6 +118,10 @@ func get_caught(player):
 		return
 
 	is_caught = true
+
+	# Add points to player
+	if player.has_method("add_points"):
+		player.add_points(points)
 
 	if ability_granted != "":
 		player.grant_ability(ability_granted, ability_ammo)

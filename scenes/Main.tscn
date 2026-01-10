@@ -1,9 +1,18 @@
-[gd_scene load_steps=5 format=3 uid="uid://main_scene"]
+[gd_scene load_steps=14 format=3 uid="uid://main_scene"]
 
 [ext_resource type="Script" path="res://scripts/Main.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/MultiplayerManager.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/UI.gd" id="3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/svg/fence.svg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/svg/fly.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/svg/ant.svg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/svg/bee.svg" id="7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/svg/spider.svg" id="8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/svg/butterfly.svg" id="9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/svg/mosquito.svg" id="10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/svg/dragonfly.svg" id="11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/svg/beetle.svg" id="12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/svg/ladybug.svg" id="13"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1")
@@ -341,7 +350,7 @@ text = "BUG HUNTER"
 [node name="BugsLabel" type="Label" parent="UI/HUDPanel/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
-text = "Bugs Caught: 0"
+text = "Points: 0"
 
 [node name="AbilityLabel" type="Label" parent="UI/HUDPanel/VBoxContainer"]
 layout_mode = 2
@@ -364,10 +373,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -300.0
-offset_top = -250.0
-offset_right = 300.0
-offset_bottom = 250.0
+offset_left = -340.0
+offset_top = -280.0
+offset_right = 340.0
+offset_bottom = 280.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -382,12 +391,12 @@ offset_right = -20.0
 offset_bottom = -15.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 8
 
 [node name="Title" type="Label" parent="UI/InfoPanel/VBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.8, 0.2, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 28
 text = "BUGS & ABILITIES"
 horizontal_alignment = 1
 
@@ -395,61 +404,253 @@ horizontal_alignment = 1
 layout_mode = 2
 custom_minimum_size = Vector2(0, 5)
 
-[node name="BugsTitle" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+[node name="BugsGrid" type="GridContainer" parent="UI/InfoPanel/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.6, 0.9, 0.6, 1)
-theme_override_font_sizes/font_size = 16
-text = "-- BUGS --"
-horizontal_alignment = 1
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 8
+columns = 2
 
-[node name="Bug1" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+[node name="Bug1" type="HBoxContainer" parent="UI/InfoPanel/VBoxContainer/BugsGrid"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Fly - Common, fast flyer (10 pts)"
+theme_override_constants/separation = 8
 
-[node name="Bug2" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+[node name="Icon" type="TextureRect" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug1"]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Ant - Ground crawler, slow (15 pts)"
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Bug3" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+[node name="Info" type="VBoxContainer" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug1"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Bee - Grants SPEAR ability (25 pts)"
+theme_override_constants/separation = 0
 
-[node name="Bug4" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+[node name="Name" type="Label" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug1/Info"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Spider - Grants WEB ability (20 pts)"
+theme_override_font_sizes/font_size = 13
+text = "Fly"
 
-[node name="Bug5" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+[node name="Desc" type="Label" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug1/Info"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Butterfly - High flyer, erratic (20 pts)"
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 10
+text = "Fast flyer - 10 pts"
 
-[node name="Bug6" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+[node name="Bug2" type="HBoxContainer" parent="UI/InfoPanel/VBoxContainer/BugsGrid"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Mosquito - Small, quick (15 pts)"
+theme_override_constants/separation = 8
 
-[node name="Bug7" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+[node name="Icon" type="TextureRect" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug2"]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Dragonfly - Grants SPEED BOOST (35 pts)"
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="Bug8" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+[node name="Info" type="VBoxContainer" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug2"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Beetle - Slow ground bug (30 pts)"
+theme_override_constants/separation = 0
 
-[node name="Bug9" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+[node name="Name" type="Label" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug2/Info"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Ladybug - Grants WEB ability (25 pts)"
+theme_override_font_sizes/font_size = 13
+text = "Ant"
+
+[node name="Desc" type="Label" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug2/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 10
+text = "Ground crawler - 15 pts"
+
+[node name="Bug3" type="HBoxContainer" parent="UI/InfoPanel/VBoxContainer/BugsGrid"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug3"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="VBoxContainer" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug3"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Name" type="Label" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug3/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+theme_override_font_sizes/font_size = 13
+text = "Bee"
+
+[node name="Desc" type="Label" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug3/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 10
+text = "SPEAR ability - 25 pts"
+
+[node name="Bug4" type="HBoxContainer" parent="UI/InfoPanel/VBoxContainer/BugsGrid"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug4"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="VBoxContainer" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug4"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Name" type="Label" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug4/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.7, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "Spider"
+
+[node name="Desc" type="Label" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug4/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.6, 0.9, 1)
+theme_override_font_sizes/font_size = 10
+text = "WEB ability - 20 pts"
+
+[node name="Bug5" type="HBoxContainer" parent="UI/InfoPanel/VBoxContainer/BugsGrid"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug5"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("9")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="VBoxContainer" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug5"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Name" type="Label" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug5/Info"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Butterfly"
+
+[node name="Desc" type="Label" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug5/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 10
+text = "High flyer - 20 pts"
+
+[node name="Bug6" type="HBoxContainer" parent="UI/InfoPanel/VBoxContainer/BugsGrid"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug6"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("10")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="VBoxContainer" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug6"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Name" type="Label" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug6/Info"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Mosquito"
+
+[node name="Desc" type="Label" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug6/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 10
+text = "Small & quick - 15 pts"
+
+[node name="Bug7" type="HBoxContainer" parent="UI/InfoPanel/VBoxContainer/BugsGrid"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug7"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("11")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="VBoxContainer" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug7"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Name" type="Label" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug7/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 1, 1, 1)
+theme_override_font_sizes/font_size = 13
+text = "Dragonfly"
+
+[node name="Desc" type="Label" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug7/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.9, 0.9, 1)
+theme_override_font_sizes/font_size = 10
+text = "SPEED BOOST - 35 pts"
+
+[node name="Bug8" type="HBoxContainer" parent="UI/InfoPanel/VBoxContainer/BugsGrid"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug8"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("12")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="VBoxContainer" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug8"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Name" type="Label" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug8/Info"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Beetle"
+
+[node name="Desc" type="Label" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug8/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 10
+text = "Slow ground bug - 30 pts"
+
+[node name="Bug9" type="HBoxContainer" parent="UI/InfoPanel/VBoxContainer/BugsGrid"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Icon" type="TextureRect" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug9"]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("13")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Info" type="VBoxContainer" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug9"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Name" type="Label" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug9/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.6, 0.6, 1)
+theme_override_font_sizes/font_size = 13
+text = "Ladybug"
+
+[node name="Desc" type="Label" parent="UI/InfoPanel/VBoxContainer/BugsGrid/Bug9/Info"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 10
+text = "WEB ability - 25 pts"
 
 [node name="Spacer2" type="Control" parent="UI/InfoPanel/VBoxContainer"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 5)
+custom_minimum_size = Vector2(0, 10)
 
 [node name="AbilitiesTitle" type="Label" parent="UI/InfoPanel/VBoxContainer"]
 layout_mode = 2
@@ -458,28 +659,37 @@ theme_override_font_sizes/font_size = 16
 text = "-- ABILITIES --"
 horizontal_alignment = 1
 
-[node name="Ability1" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+[node name="AbilitiesGrid" type="GridContainer" parent="UI/InfoPanel/VBoxContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Spear - Throw with E, pierces all bugs in path"
+theme_override_constants/h_separation = 30
+theme_override_constants/v_separation = 6
+columns = 2
 
-[node name="Ability2" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+[node name="Ability1" type="Label" parent="UI/InfoPanel/VBoxContainer/AbilitiesGrid"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Web - Throw with E, slows bugs in area"
+theme_override_colors/font_color = Color(1, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 11
+text = "SPEAR: Pierces all bugs"
 
-[node name="Ability3" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+[node name="Ability2" type="Label" parent="UI/InfoPanel/VBoxContainer/AbilitiesGrid"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
-text = "Speed Boost - 2x movement speed for 5 seconds"
+theme_override_colors/font_color = Color(0.8, 0.7, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "WEB: Slows bugs in area"
+
+[node name="Ability3" type="Label" parent="UI/InfoPanel/VBoxContainer/AbilitiesGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 1, 1, 1)
+theme_override_font_sizes/font_size = 11
+text = "SPEED: 2x speed for 5s"
 
 [node name="Spacer3" type="Control" parent="UI/InfoPanel/VBoxContainer"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 5)
+custom_minimum_size = Vector2(0, 8)
 
 [node name="HintLabel" type="Label" parent="UI/InfoPanel/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_colors/font_color = Color(0.5, 0.5, 0.5, 1)
 theme_override_font_sizes/font_size = 11
-text = "Release TAB to close"
+text = "Press E to use ability | Release TAB to close"
 horizontal_alignment = 1

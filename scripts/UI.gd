@@ -80,7 +80,7 @@ func _process(_delta):
 
 	var local_player = get_local_player()
 	if local_player:
-		bugs_label.text = "Bugs Caught: " + str(local_player.bugs_caught)
+		bugs_label.text = "Points: " + str(local_player.total_points)
 
 		if local_player.current_ability != "":
 			var ability_icon = ""

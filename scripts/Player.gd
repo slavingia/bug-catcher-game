@@ -6,6 +6,7 @@ extends CharacterBody2D
 
 var player_id: int = 1
 var bugs_caught: int = 0
+var total_points: int = 0
 var current_ability: String = ""
 var ability_ammo: int = 0
 var speed_boost_timer: float = 0.0
@@ -93,6 +94,7 @@ func swing_net():
 	net_swing_timer = net_swing_duration
 	net_sprite.visible = true
 	net_area.monitoring = true
+	SFXManager.play_swing()
 
 	var mouse_pos = get_global_mouse_position()
 	var direction = (mouse_pos - global_position).normalized()
@@ -145,10 +147,7 @@ func _on_net_area_entered(area: Area2D):
 		var bug = area.get_parent()
 		if bug.has_method("get_caught"):
 			bug.get_caught(self)
-			bugs_caught += 1
 			spawn_catch_effect()
-			if not OS.has_feature("web"):
-				rpc("sync_bug_catch", bugs_caught)
 
 func spawn_catch_effect():
 	var effect = Node2D.new()
@@ -160,13 +159,41 @@ func spawn_catch_effect():
 	tween.parallel().tween_property(effect, "modulate:a", 0.0, 0.3)
 	tween.tween_callback(effect.queue_free)
 
+func spawn_points_popup(points: int):
+	var label = Label.new()
+	label.text = "+%d" % points
+	label.add_theme_font_size_override("font_size", 24)
+	label.add_theme_color_override("font_color", Color(1, 1, 0.3, 1))
+	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 1))
+	label.add_theme_constant_override("outline_size", 3)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.global_position = global_position - Vector2(20, 60)
+	label.z_index = 50
+	get_parent().add_child(label)
+
+	var tween = label.create_tween()
+	tween.tween_property(label, "position:y", label.position.y - 50, 0.6).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(label, "modulate:a", 0.0, 0.6).set_delay(0.3)
+	tween.tween_callback(label.queue_free)
+
 @rpc("any_peer", "call_local")
-func sync_bug_catch(count: int):
+func sync_bug_catch(count: int, points: int):
 	bugs_caught = count
+	total_points = points
+
+func add_points(pts: int):
+	# Called when bug is caught via spear or other means
+	bugs_caught += 1
+	total_points += pts
+	spawn_points_popup(pts)
+	SFXManager.play_catch()
+	if not OS.has_feature("web"):
+		rpc("sync_bug_catch", bugs_caught, total_points)
 
 func grant_ability(ability_name: String, ammo: int):
 	current_ability = ability_name
 	ability_ammo = ammo
+	SFXManager.play_powerup()
 	if not OS.has_feature("web"):
 		rpc("sync_ability", ability_name, ammo)
 

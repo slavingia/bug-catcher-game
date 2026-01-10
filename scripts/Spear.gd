@@ -6,6 +6,8 @@ var owner_id: int = -1
 var time_alive: float = 0.0
 var bugs_hit: Array = []  # Track bugs already hit to avoid double-hits
 var owner_player = null
+var kill_count: int = 0
+var multikill_announced: bool = false
 
 @onready var sprite: Sprite2D = $Sprite2D
 
@@ -64,12 +66,17 @@ func _on_area_entered(area: Area2D):
 			return
 
 		bugs_hit.append(bug)
+		kill_count += 1
 
 		if bug.has_method("get_caught") and owner_player:
 			bug.get_caught(owner_player)
 			create_hit_effect()
-			# Play screen shake or impact feedback
 			spawn_impact_burst()
+
+			# Check for multi-kill (2+ bugs)
+			if kill_count >= 2 and not multikill_announced:
+				multikill_announced = true
+				_trigger_multikill_effect()
 
 func spawn_trail():
 	var trail = Sprite2D.new()
@@ -116,3 +123,46 @@ func spawn_impact_burst():
 		tween.parallel().tween_property(particle, "modulate:a", 0.0, 0.3)
 		tween.parallel().tween_property(particle, "size", Vector2(2, 2), 0.3)
 		tween.tween_callback(particle.queue_free)
+
+func _trigger_multikill_effect():
+	# Play epic multikill sound
+	SFXManager.play_multikill(kill_count)
+
+	# Create "DOUBLE KILL!" or "MULTI KILL!" text popup
+	var kill_text := "DOUBLE KILL!" if kill_count == 2 else "MULTI KILL x%d!" % kill_count
+
+	var label = Label.new()
+	label.text = kill_text
+	label.add_theme_font_size_override("font_size", 32)
+	label.add_theme_color_override("font_color", Color(1, 0.3, 0.1, 1))
+	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 1))
+	label.add_theme_constant_override("outline_size", 4)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.global_position = global_position - Vector2(100, 50)
+	label.z_index = 100
+	get_parent().add_child(label)
+
+	# Animate the text
+	label.scale = Vector2(0.5, 0.5)
+	var tween = label.create_tween()
+	tween.tween_property(label, "scale", Vector2(1.2, 1.2), 0.15).set_ease(Tween.EASE_OUT)
+	tween.tween_property(label, "scale", Vector2(1.0, 1.0), 0.1)
+	tween.tween_property(label, "position:y", label.position.y - 40, 0.8).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(label, "modulate:a", 0.0, 0.8).set_delay(0.5)
+	tween.tween_callback(label.queue_free)
+
+	# Create explosion ring effect
+	for ring in range(3):
+		var ring_node = ColorRect.new()
+		ring_node.size = Vector2(20, 20)
+		ring_node.color = Color(1, 0.5, 0.1, 0.8)
+		ring_node.global_position = global_position - Vector2(10, 10)
+		ring_node.pivot_offset = Vector2(10, 10)
+		get_parent().add_child(ring_node)
+
+		var ring_tween = ring_node.create_tween()
+		ring_tween.set_parallel(true)
+		ring_tween.tween_property(ring_node, "scale", Vector2(15, 15), 0.4 + ring * 0.1).set_ease(Tween.EASE_OUT)
+		ring_tween.tween_property(ring_node, "modulate:a", 0.0, 0.4 + ring * 0.1)
+		ring_tween.set_parallel(false)
+		ring_tween.tween_callback(ring_node.queue_free)
