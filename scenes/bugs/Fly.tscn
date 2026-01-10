@@ -15,6 +15,9 @@ difficulty = 1.0
 points = 10
 fly_height = 30.0
 height_variation = 15.0
+behavior = 1
+awareness_radius = 180.0
+flee_speed_multiplier = 1.7
 
 [node name="Shadow" type="Sprite2D" parent="."]
 z_index = -1

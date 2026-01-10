@@ -81,15 +81,23 @@ func spawn_random_bug():
 	var random_type = bug_types[randi() % bug_types.size()]
 	var bug_scene = bug_scenes[random_type]
 
-	var bug = bug_scene.instantiate()
-
 	var spawn_pos = Vector2(
 		randf_range(FENCE_MARGIN + 100, WORLD_WIDTH - FENCE_MARGIN - 100),
 		randf_range(GRASS_TOP + 50, WORLD_HEIGHT - 50)
 	)
-	bug.position = spawn_pos
 
-	game_world.add_child(bug)
+	# Ants spawn in swarms!
+	if random_type == "ant":
+		var swarm_size = randi_range(3, 6)
+		for i in range(swarm_size):
+			var ant = bug_scene.instantiate()
+			var offset = Vector2(randf_range(-60, 60), randf_range(-40, 40))
+			ant.position = spawn_pos + offset
+			game_world.add_child(ant)
+	else:
+		var bug = bug_scene.instantiate()
+		bug.position = spawn_pos
+		game_world.add_child(bug)
 
 func spawn_flowers():
 	for i in range(max_flowers):

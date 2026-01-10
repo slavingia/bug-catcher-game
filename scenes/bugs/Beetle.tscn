@@ -17,6 +17,9 @@ ability_granted = ""
 ability_ammo = 0
 fly_height = 6.0
 height_variation = 4.0
+behavior = 5
+awareness_radius = 130.0
+lunge_speed_multiplier = 2.0
 
 [node name="Shadow" type="Sprite2D" parent="."]
 z_index = -1
