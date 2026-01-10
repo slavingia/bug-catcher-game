@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://fly_scene"]
+[gd_scene load_steps=4 format=3 uid="uid://fly_scene"]
 
 [ext_resource type="Script" path="res://scripts/Bug.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/svg/fly.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/svg/shadow.svg" id="3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
 radius = 20.0
@@ -12,6 +13,14 @@ bug_type = "fly"
 speed = 150.0
 difficulty = 1.0
 points = 10
+fly_height = 30.0
+height_variation = 15.0
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(1, 1, 1, 0.4)
+texture = ExtResource("3")
+scale = Vector2(0.6, 0.3)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2")

@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://main_scene"]
+[gd_scene load_steps=5 format=3 uid="uid://main_scene"]
 
 [ext_resource type="Script" path="res://scripts/Main.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/MultiplayerManager.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/UI.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/svg/fence.svg" id="4"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1")
@@ -14,11 +15,221 @@ script = ExtResource("2")
 wait_time = 3.0
 autostart = false
 
-[node name="ColorRect" type="ColorRect" parent="."]
-offset_right = 1280.0
-offset_bottom = 720.0
-color = Color(0.2, 0.3, 0.2, 1)
-z_index = -1
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(1200, 600)
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="SkyLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.1, 0.1)
+
+[node name="Sky" type="ColorRect" parent="ParallaxBackground/SkyLayer"]
+offset_left = -500.0
+offset_top = -500.0
+offset_right = 3500.0
+offset_bottom = 2000.0
+color = Color(0.529, 0.808, 0.922, 1)
+
+[node name="Cloud1" type="ColorRect" parent="ParallaxBackground/SkyLayer"]
+offset_left = 200.0
+offset_top = 50.0
+offset_right = 400.0
+offset_bottom = 120.0
+color = Color(1, 1, 1, 0.8)
+
+[node name="Cloud2" type="ColorRect" parent="ParallaxBackground/SkyLayer"]
+offset_left = 800.0
+offset_top = 80.0
+offset_right = 1050.0
+offset_bottom = 150.0
+color = Color(1, 1, 1, 0.7)
+
+[node name="Cloud3" type="ColorRect" parent="ParallaxBackground/SkyLayer"]
+offset_left = 1500.0
+offset_top = 40.0
+offset_right = 1700.0
+offset_bottom = 100.0
+color = Color(1, 1, 1, 0.75)
+
+[node name="Cloud4" type="ColorRect" parent="ParallaxBackground/SkyLayer"]
+offset_left = 2100.0
+offset_top = 100.0
+offset_right = 2350.0
+offset_bottom = 160.0
+color = Color(1, 1, 1, 0.65)
+
+[node name="HillsLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.3, 0.2)
+
+[node name="Hills" type="ColorRect" parent="ParallaxBackground/HillsLayer"]
+offset_left = -200.0
+offset_top = 300.0
+offset_right = 3000.0
+offset_bottom = 600.0
+color = Color(0.42, 0.557, 0.478, 1)
+
+[node name="Hill1" type="ColorRect" parent="ParallaxBackground/HillsLayer"]
+offset_left = 100.0
+offset_top = 250.0
+offset_right = 500.0
+offset_bottom = 400.0
+color = Color(0.353, 0.49, 0.42, 1)
+
+[node name="Hill2" type="ColorRect" parent="ParallaxBackground/HillsLayer"]
+offset_left = 600.0
+offset_top = 280.0
+offset_right = 1100.0
+offset_bottom = 420.0
+color = Color(0.38, 0.52, 0.45, 1)
+
+[node name="Hill3" type="ColorRect" parent="ParallaxBackground/HillsLayer"]
+offset_left = 1300.0
+offset_top = 240.0
+offset_right = 1800.0
+offset_bottom = 400.0
+color = Color(0.36, 0.5, 0.43, 1)
+
+[node name="Hill4" type="ColorRect" parent="ParallaxBackground/HillsLayer"]
+offset_left = 1900.0
+offset_top = 270.0
+offset_right = 2500.0
+offset_bottom = 410.0
+color = Color(0.37, 0.51, 0.44, 1)
+
+[node name="TreesLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.6, 0.4)
+
+[node name="TreeLine" type="ColorRect" parent="ParallaxBackground/TreesLayer"]
+offset_left = -200.0
+offset_top = 400.0
+offset_right = 3000.0
+offset_bottom = 700.0
+color = Color(0.24, 0.42, 0.31, 1)
+
+[node name="Tree1" type="ColorRect" parent="ParallaxBackground/TreesLayer"]
+offset_left = 50.0
+offset_top = 320.0
+offset_right = 150.0
+offset_bottom = 500.0
+color = Color(0.29, 0.49, 0.36, 1)
+
+[node name="Tree2" type="ColorRect" parent="ParallaxBackground/TreesLayer"]
+offset_left = 250.0
+offset_top = 350.0
+offset_right = 340.0
+offset_bottom = 520.0
+color = Color(0.26, 0.45, 0.33, 1)
+
+[node name="Tree3" type="ColorRect" parent="ParallaxBackground/TreesLayer"]
+offset_left = 500.0
+offset_top = 330.0
+offset_right = 600.0
+offset_bottom = 510.0
+color = Color(0.28, 0.47, 0.35, 1)
+
+[node name="Tree4" type="ColorRect" parent="ParallaxBackground/TreesLayer"]
+offset_left = 750.0
+offset_top = 360.0
+offset_right = 850.0
+offset_bottom = 530.0
+color = Color(0.25, 0.43, 0.32, 1)
+
+[node name="Tree5" type="ColorRect" parent="ParallaxBackground/TreesLayer"]
+offset_left = 1000.0
+offset_top = 340.0
+offset_right = 1100.0
+offset_bottom = 515.0
+color = Color(0.27, 0.46, 0.34, 1)
+
+[node name="Tree6" type="ColorRect" parent="ParallaxBackground/TreesLayer"]
+offset_left = 1250.0
+offset_top = 355.0
+offset_right = 1350.0
+offset_bottom = 525.0
+color = Color(0.26, 0.44, 0.33, 1)
+
+[node name="Tree7" type="ColorRect" parent="ParallaxBackground/TreesLayer"]
+offset_left = 1500.0
+offset_top = 325.0
+offset_right = 1600.0
+offset_bottom = 505.0
+color = Color(0.28, 0.48, 0.35, 1)
+
+[node name="Tree8" type="ColorRect" parent="ParallaxBackground/TreesLayer"]
+offset_left = 1750.0
+offset_top = 365.0
+offset_right = 1850.0
+offset_bottom = 535.0
+color = Color(0.25, 0.42, 0.31, 1)
+
+[node name="Tree9" type="ColorRect" parent="ParallaxBackground/TreesLayer"]
+offset_left = 2000.0
+offset_top = 335.0
+offset_right = 2100.0
+offset_bottom = 510.0
+color = Color(0.27, 0.45, 0.33, 1)
+
+[node name="Tree10" type="ColorRect" parent="ParallaxBackground/TreesLayer"]
+offset_left = 2250.0
+offset_top = 350.0
+offset_right = 2350.0
+offset_bottom = 520.0
+color = Color(0.26, 0.44, 0.32, 1)
+
+[node name="GroundLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(1, 1)
+
+[node name="Ground" type="ColorRect" parent="ParallaxBackground/GroundLayer"]
+offset_left = -200.0
+offset_top = 500.0
+offset_right = 3000.0
+offset_bottom = 1500.0
+color = Color(0.357, 0.561, 0.357, 1)
+
+[node name="GrassDetail1" type="ColorRect" parent="ParallaxBackground/GroundLayer"]
+offset_left = 100.0
+offset_top = 550.0
+offset_right = 300.0
+offset_bottom = 570.0
+color = Color(0.4, 0.6, 0.4, 0.5)
+
+[node name="GrassDetail2" type="ColorRect" parent="ParallaxBackground/GroundLayer"]
+offset_left = 500.0
+offset_top = 620.0
+offset_right = 700.0
+offset_bottom = 640.0
+color = Color(0.38, 0.58, 0.38, 0.5)
+
+[node name="GrassDetail3" type="ColorRect" parent="ParallaxBackground/GroundLayer"]
+offset_left = 900.0
+offset_top = 580.0
+offset_right = 1100.0
+offset_bottom = 600.0
+color = Color(0.42, 0.62, 0.42, 0.5)
+
+[node name="GrassDetail4" type="ColorRect" parent="ParallaxBackground/GroundLayer"]
+offset_left = 1400.0
+offset_top = 650.0
+offset_right = 1600.0
+offset_bottom = 670.0
+color = Color(0.39, 0.59, 0.39, 0.5)
+
+[node name="GrassDetail5" type="ColorRect" parent="ParallaxBackground/GroundLayer"]
+offset_left = 1800.0
+offset_top = 590.0
+offset_right = 2000.0
+offset_bottom = 610.0
+color = Color(0.41, 0.61, 0.41, 0.5)
+
+[node name="GrassDetail6" type="ColorRect" parent="ParallaxBackground/GroundLayer"]
+offset_left = 2200.0
+offset_top = 630.0
+offset_right = 2400.0
+offset_bottom = 650.0
+color = Color(0.37, 0.57, 0.37, 0.5)
+
+[node name="GameWorld" type="Node2D" parent="."]
+y_sort_enabled = true
 
 [node name="UI" type="CanvasLayer" parent="."]
 script = ExtResource("3")
@@ -55,7 +266,7 @@ theme_override_constants/separation = 15
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.8, 0.2, 1)
 theme_override_font_sizes/font_size = 32
-text = "🐛 BUG CATCHER GNOME 🐛"
+text = "BUG CATCHER GNOME"
 horizontal_alignment = 1
 
 [node name="Subtitle" type="Label" parent="UI/MenuPanel/VBoxContainer"]
@@ -73,7 +284,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_hover_color = Color(1, 0.8, 0.2, 1)
 theme_override_font_sizes/font_size = 24
-text = "▶ START GAME"
+text = "START GAME"
 custom_minimum_size = Vector2(0, 60)
 
 [node name="Spacer" type="Control" parent="UI/MenuPanel/VBoxContainer"]
@@ -83,7 +294,7 @@ custom_minimum_size = Vector2(0, 20)
 [node name="MultiplayerLabel" type="Label" parent="UI/MenuPanel/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "— Multiplayer —"
+text = "- Multiplayer -"
 horizontal_alignment = 1
 
 [node name="AddressInput" type="LineEdit" parent="UI/MenuPanel/VBoxContainer"]
@@ -125,18 +336,18 @@ theme_override_constants/separation = 8
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.8, 0.2, 1)
 theme_override_font_sizes/font_size = 20
-text = "🐛 BUG HUNTER"
+text = "BUG HUNTER"
 
 [node name="BugsLabel" type="Label" parent="UI/HUDPanel/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
-text = "🦋 Bugs Caught: 0"
+text = "Bugs Caught: 0"
 
 [node name="AbilityLabel" type="Label" parent="UI/HUDPanel/VBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5, 1, 0.5, 1)
 theme_override_font_sizes/font_size = 16
-text = "⚡ Ability: None"
+text = "Ability: None"
 
 [node name="Spacer" type="Control" parent="UI/HUDPanel/VBoxContainer"]
 layout_mode = 2
@@ -145,4 +356,130 @@ custom_minimum_size = Vector2(0, 5)
 [node name="ControlsLabel" type="Label" parent="UI/HUDPanel/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 11
-text = "WASD: Move | Click: Net | E: Ability"
+text = "WASD: Move | Click: Net | E: Ability | Tab: Info"
+
+[node name="InfoPanel" type="Panel" parent="UI"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -250.0
+offset_right = 300.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/InfoPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 15.0
+offset_right = -20.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8, 0.2, 1)
+theme_override_font_sizes/font_size = 24
+text = "BUGS & ABILITIES"
+horizontal_alignment = 1
+
+[node name="Spacer1" type="Control" parent="UI/InfoPanel/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 5)
+
+[node name="BugsTitle" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.9, 0.6, 1)
+theme_override_font_sizes/font_size = 16
+text = "-- BUGS --"
+horizontal_alignment = 1
+
+[node name="Bug1" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Fly - Common, fast flyer (10 pts)"
+
+[node name="Bug2" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Ant - Ground crawler, slow (15 pts)"
+
+[node name="Bug3" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Bee - Grants SPEAR ability (25 pts)"
+
+[node name="Bug4" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Spider - Grants WEB ability (20 pts)"
+
+[node name="Bug5" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Butterfly - High flyer, erratic (20 pts)"
+
+[node name="Bug6" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Mosquito - Small, quick (15 pts)"
+
+[node name="Bug7" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Dragonfly - Grants SPEED BOOST (35 pts)"
+
+[node name="Bug8" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Beetle - Slow ground bug (30 pts)"
+
+[node name="Bug9" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Ladybug - Grants WEB ability (25 pts)"
+
+[node name="Spacer2" type="Control" parent="UI/InfoPanel/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 5)
+
+[node name="AbilitiesTitle" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "-- ABILITIES --"
+horizontal_alignment = 1
+
+[node name="Ability1" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Spear - Throw with E, pierces all bugs in path"
+
+[node name="Ability2" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Web - Throw with E, slows bugs in area"
+
+[node name="Ability3" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Speed Boost - 2x movement speed for 5 seconds"
+
+[node name="Spacer3" type="Control" parent="UI/InfoPanel/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 5)
+
+[node name="HintLabel" type="Label" parent="UI/InfoPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 11
+text = "Release TAB to close"
+horizontal_alignment = 1

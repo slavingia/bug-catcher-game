@@ -8,11 +8,11 @@ var player_id: int = 1
 var bugs_caught: int = 0
 var current_ability: String = ""
 var ability_ammo: int = 0
-var has_shield: bool = false
 var speed_boost_timer: float = 0.0
 var base_speed: float = 300.0
 
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var shadow: Sprite2D = $Shadow
 @onready var net_sprite: Sprite2D = $NetSprite
 @onready var net_area: Area2D = $NetArea
 @onready var net_collision: CollisionShape2D = $NetArea/CollisionShape2D
@@ -23,11 +23,13 @@ var is_swinging_net: bool = false
 var net_swing_timer: float = 0.0
 var swing_start_angle: float = 0.0
 var swing_target_angle: float = 0.0
+var base_sprite_scale: Vector2 = Vector2.ONE
 
 func _ready():
 	net_area.monitoring = false
 	net_sprite.visible = false
 	name_label.text = "Player " + str(player_id)
+	base_sprite_scale = sprite.scale
 
 	if OS.has_feature("web") or is_multiplayer_authority():
 		net_area.area_entered.connect(_on_net_area_entered)
@@ -54,6 +56,14 @@ func _physics_process(delta: float):
 
 	move_and_slide()
 
+	# Clamp player position within world bounds (grass area only)
+	const WORLD_WIDTH = 2400.0
+	const WORLD_HEIGHT = 1200.0
+	const FENCE_MARGIN = 120.0
+	const GRASS_TOP = 500.0
+	position.x = clamp(position.x, FENCE_MARGIN + 30, WORLD_WIDTH - FENCE_MARGIN - 30)
+	position.y = clamp(position.y, GRASS_TOP + 30, WORLD_HEIGHT - 30)
+
 	if velocity.x != 0:
 		sprite.flip_h = velocity.x < 0
 
@@ -65,6 +75,18 @@ func _physics_process(delta: float):
 
 	if is_swinging_net:
 		update_net_swing(delta)
+
+	# Update 2.5D perspective scaling
+	update_perspective()
+
+func update_perspective():
+	# Scale sprite based on Y position for depth effect
+	var depth_scale = DepthManager.get_scale_for_y(global_position.y)
+	sprite.scale = base_sprite_scale * depth_scale
+
+	# Shadow stays on ground, slightly offset and flattened
+	shadow.scale = Vector2(depth_scale * 0.8, depth_scale * 0.4)
+	shadow.modulate.a = 0.4
 
 func swing_net():
 	is_swinging_net = true
@@ -170,12 +192,6 @@ func use_ability():
 			ability_ammo -= 1
 			if ability_ammo <= 0:
 				current_ability = ""
-		"shield":
-			activate_shield()
-			ability_ammo -= 1
-			if ability_ammo <= 0:
-				current_ability = ""
-
 	if not OS.has_feature("web"):
 		rpc("sync_ability_use", current_ability, ability_ammo)
 
@@ -211,12 +227,6 @@ func activate_speed_boost():
 	speed_boost_timer = 5.0
 	sprite.modulate = Color(0.4, 0.9, 1, 1)
 
-func activate_shield():
-	has_shield = true
-	sprite.modulate = Color(0.3, 1.0, 0.3, 1)
-	await get_tree().create_timer(8.0).timeout
-	has_shield = false
-	sprite.modulate = Color.WHITE
 
 func set_player_name(p_name: String):
 	name_label.text = p_name

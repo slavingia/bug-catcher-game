@@ -37,9 +37,12 @@ func _physics_process(delta: float):
 		position += direction * speed * delta
 		rotation += delta * 2.0
 
-		var screen_size = get_viewport_rect().size
-		if position.x < -50 or position.x > screen_size.x + 50 or \
-		   position.y < -50 or position.y > screen_size.y + 50:
+		# World boundaries (matching Main.gd constants)
+		const WORLD_WIDTH = 2400.0
+		const WORLD_HEIGHT = 1200.0
+
+		if position.x < -50 or position.x > WORLD_WIDTH + 50 or \
+		   position.y < -50 or position.y > WORLD_HEIGHT + 50:
 			queue_free()
 	else:
 		var pulse = 1.0 + sin(time_alive * 3.0) * 0.1

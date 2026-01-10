@@ -2,6 +2,7 @@ extends CanvasLayer
 
 @onready var menu_panel = $MenuPanel
 @onready var hud_panel = $HUDPanel
+@onready var info_panel = $InfoPanel
 
 @onready var host_button = $MenuPanel/VBoxContainer/HostButton
 @onready var join_button = $MenuPanel/VBoxContainer/JoinButton
@@ -25,6 +26,7 @@ func _ready():
 
 	start_button.visible = false
 	hud_panel.visible = false
+	info_panel.visible = false
 
 func _on_host_pressed():
 	multiplayer_manager.create_server()
@@ -60,27 +62,35 @@ func add_local_player():
 	var player = player_scene.instantiate()
 	player.name = "1"
 	player.player_id = 1
-	player.position = Vector2(640, 360)
-	get_parent().add_child(player)
+	# Spawn in center of grass area (grass starts at y=500)
+	player.position = Vector2(1200, 850)
+	var main = get_parent()
+	main.game_world.add_child(player)
+	main.player = player
 
 func _process(_delta):
 	if not hud_panel.visible:
 		return
 
+	# Show/hide info panel with Tab
+	if Input.is_action_pressed("show_info"):
+		info_panel.visible = true
+	else:
+		info_panel.visible = false
+
 	var local_player = get_local_player()
 	if local_player:
-		bugs_label.text = "🦋 Bugs Caught: " + str(local_player.bugs_caught)
+		bugs_label.text = "Bugs Caught: " + str(local_player.bugs_caught)
 
 		if local_player.current_ability != "":
-			var ability_icon = "⚡"
+			var ability_icon = ""
 			match local_player.current_ability:
-				"spear": ability_icon = "🗡️"
-				"web": ability_icon = "🕸️"
-				"speed_boost": ability_icon = "💨"
-				"shield": ability_icon = "🛡️"
-			ability_label.text = ability_icon + " " + local_player.current_ability.capitalize() + " (" + str(local_player.ability_ammo) + ")"
+				"spear": ability_icon = "Spear"
+				"web": ability_icon = "Web"
+				"speed_boost": ability_icon = "Speed"
+			ability_label.text = ability_icon + " (" + str(local_player.ability_ammo) + ")"
 		else:
-			ability_label.text = "⚡ Ability: None"
+			ability_label.text = "Ability: None"
 
 func get_local_player():
 	var player_id = multiplayer.get_unique_id()

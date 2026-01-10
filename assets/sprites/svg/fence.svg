@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="96" viewBox="0 0 128 96">
+  <!-- Wooden fence section -->
+  <!-- Horizontal rails -->
+  <rect x="0" y="20" width="128" height="12" fill="#8B4513" rx="2"/>
+  <rect x="0" y="55" width="128" height="12" fill="#8B4513" rx="2"/>
+
+  <!-- Vertical posts with pointed tops -->
+  <path d="M8,0 L16,0 L16,96 L8,96 Z M12,0 L8,8 L16,8 Z" fill="#A0522D"/>
+  <path d="M40,0 L48,0 L48,96 L40,96 Z M44,0 L40,8 L48,8 Z" fill="#A0522D"/>
+  <path d="M72,0 L80,0 L80,96 L72,96 Z M76,0 L72,8 L80,8 Z" fill="#A0522D"/>
+  <path d="M104,0 L112,0 L112,96 L104,96 Z M108,0 L104,8 L112,8 Z" fill="#A0522D"/>
+
+  <!-- Wood grain details -->
+  <line x1="10" y1="15" x2="14" y2="15" stroke="#6B3A0F" stroke-width="1"/>
+  <line x1="11" y1="45" x2="13" y2="45" stroke="#6B3A0F" stroke-width="1"/>
+  <line x1="42" y1="25" x2="46" y2="25" stroke="#6B3A0F" stroke-width="1"/>
+  <line x1="74" y1="35" x2="78" y2="35" stroke="#6B3A0F" stroke-width="1"/>
+  <line x1="106" y1="50" x2="110" y2="50" stroke="#6B3A0F" stroke-width="1"/>
+
+  <!-- Highlights -->
+  <rect x="0" y="20" width="128" height="3" fill="#A0522D" rx="1"/>
+  <rect x="0" y="55" width="128" height="3" fill="#A0522D" rx="1"/>
+</svg>

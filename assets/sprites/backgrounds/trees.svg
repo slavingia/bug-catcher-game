@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2560" height="500" viewBox="0 0 2560 500">
+  <!-- Mid-ground trees and bushes -->
+  <!-- Tree cluster 1 -->
+  <ellipse cx="80" cy="420" rx="60" ry="80" fill="#3D6B4F"/>
+  <ellipse cx="140" cy="400" rx="50" ry="90" fill="#4A7D5C"/>
+  <ellipse cx="50" cy="440" rx="45" ry="60" fill="#2D5B40"/>
+
+  <!-- Bush cluster 1 -->
+  <ellipse cx="250" cy="470" rx="40" ry="30" fill="#4A7D5C"/>
+  <ellipse cx="290" cy="460" rx="35" ry="35" fill="#3D6B4F"/>
+
+  <!-- Tree cluster 2 -->
+  <ellipse cx="450" cy="410" rx="70" ry="95" fill="#4A7D5C"/>
+  <ellipse cx="520" cy="430" rx="55" ry="75" fill="#3D6B4F"/>
+  <ellipse cx="400" cy="450" rx="50" ry="55" fill="#2D5B40"/>
+
+  <!-- Bush cluster 2 -->
+  <ellipse cx="650" cy="475" rx="45" ry="28" fill="#5A8D6A"/>
+  <ellipse cx="700" cy="465" rx="40" ry="35" fill="#4A7D5C"/>
+
+  <!-- Tree cluster 3 -->
+  <ellipse cx="850" cy="400" rx="65" ry="100" fill="#3D6B4F"/>
+  <ellipse cx="920" cy="420" rx="60" ry="85" fill="#4A7D5C"/>
+  <ellipse cx="800" cy="440" rx="48" ry="60" fill="#2D5B40"/>
+
+  <!-- Bush cluster 3 -->
+  <ellipse cx="1050" cy="470" rx="42" ry="32" fill="#4A7D5C"/>
+  <ellipse cx="1100" cy="460" rx="38" ry="38" fill="#3D6B4F"/>
+
+  <!-- Tree cluster 4 -->
+  <ellipse cx="1250" cy="415" rx="72" ry="90" fill="#4A7D5C"/>
+  <ellipse cx="1330" cy="425" rx="58" ry="80" fill="#3D6B4F"/>
+  <ellipse cx="1200" cy="445" rx="52" ry="58" fill="#2D5B40"/>
+
+  <!-- Bush cluster 4 -->
+  <ellipse cx="1450" cy="472" rx="43" ry="30" fill="#5A8D6A"/>
+  <ellipse cx="1500" cy="462" rx="40" ry="36" fill="#4A7D5C"/>
+
+  <!-- Tree cluster 5 -->
+  <ellipse cx="1650" cy="405" rx="68" ry="98" fill="#3D6B4F"/>
+  <ellipse cx="1720" cy="418" rx="62" ry="88" fill="#4A7D5C"/>
+  <ellipse cx="1600" cy="442" rx="50" ry="62" fill="#2D5B40"/>
+
+  <!-- Bush cluster 5 -->
+  <ellipse cx="1850" cy="468" rx="44" ry="32" fill="#4A7D5C"/>
+  <ellipse cx="1900" cy="458" rx="40" ry="38" fill="#3D6B4F"/>
+
+  <!-- Tree cluster 6 -->
+  <ellipse cx="2050" cy="412" rx="70" ry="92" fill="#4A7D5C"/>
+  <ellipse cx="2120" cy="428" rx="56" ry="78" fill="#3D6B4F"/>
+  <ellipse cx="2000" cy="448" rx="48" ry="56" fill="#2D5B40"/>
+
+  <!-- Bush cluster 6 -->
+  <ellipse cx="2250" cy="474" rx="46" ry="28" fill="#5A8D6A"/>
+  <ellipse cx="2300" cy="464" rx="42" ry="34" fill="#4A7D5C"/>
+
+  <!-- Tree cluster 7 -->
+  <ellipse cx="2420" cy="408" rx="66" ry="96" fill="#3D6B4F"/>
+  <ellipse cx="2490" cy="422" rx="58" ry="82" fill="#4A7D5C"/>
+  <ellipse cx="2370" cy="444" rx="50" ry="60" fill="#2D5B40"/>
+</svg>

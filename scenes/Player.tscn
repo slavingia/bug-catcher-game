@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3 uid="uid://player_scene"]
+[gd_scene load_steps=6 format=3 uid="uid://player_scene"]
 
 [ext_resource type="Script" path="res://scripts/Player.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/svg/player.svg" id="2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/svg/net.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/svg/shadow.svg" id="4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
 radius = 24.0
@@ -12,6 +13,13 @@ radius = 40.0
 
 [node name="Player" type="CharacterBody2D" groups=["players"]]
 script = ExtResource("1")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(0, 20)
+modulate = Color(1, 1, 1, 0.4)
+texture = ExtResource("4")
+scale = Vector2(0.8, 0.4)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2")

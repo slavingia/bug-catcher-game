@@ -80,13 +80,20 @@ func add_player(id: int):
 	player.player_id = id
 	player.set_multiplayer_authority(id)
 
+	# Spawn within the world bounds (2400x1200 world, 100 margin for fences)
 	var spawn_pos = Vector2(
-		randf_range(100, 1180),
-		randf_range(100, 620)
+		randf_range(200, 2200),
+		randf_range(200, 1000)
 	)
 	player.position = spawn_pos
 
-	get_tree().get_root().get_node("Main").add_child(player)
+	var main = get_tree().get_root().get_node("Main")
+	main.game_world.add_child(player)
+
+	# Set as main player for camera tracking if this is the local player
+	if id == multiplayer.get_unique_id():
+		main.player = player
+
 	players[id] = player
 
 	print("Added player: ", id)

@@ -6,8 +6,11 @@ extends Node2D
 @export var points: int = 10
 @export var ability_granted: String = ""
 @export var ability_ammo: int = 0
+@export var fly_height: float = 30.0  # How high the bug flies above ground
+@export var height_variation: float = 15.0  # How much the height varies while flying
 
 @onready var sprite: Sprite2D = $Sprite2D
+@onready var shadow: Sprite2D = $Shadow
 @onready var hitbox: Area2D = $Hitbox
 @onready var move_timer: Timer = $MoveTimer
 
@@ -18,6 +21,8 @@ var slowed_timer: float = 0.0
 var original_speed: float = 0.0
 var hover_offset: float = 0.0
 var wing_timer: float = 0.0
+var base_sprite_scale: Vector2 = Vector2.ONE
+var current_height: float = 0.0
 
 func _ready():
 	hitbox.add_to_group("bugs")
@@ -28,6 +33,7 @@ func _ready():
 	_choose_new_direction()
 	original_speed = speed
 	hover_offset = randf() * TAU
+	base_sprite_scale = sprite.scale
 
 func _physics_process(delta: float):
 	if is_caught:
@@ -41,26 +47,55 @@ func _physics_process(delta: float):
 
 	position += direction * speed * delta
 
-	var screen_size = get_viewport_rect().size
-	if position.x < 0 or position.x > screen_size.x:
+	# World boundaries (matching Main.gd constants)
+	const WORLD_WIDTH = 2400.0
+	const WORLD_HEIGHT = 1200.0
+	const FENCE_MARGIN = 120.0
+	const GRASS_TOP = 500.0
+
+	# Bounce off world boundaries (stay within grass area)
+	if position.x < FENCE_MARGIN + 50 or position.x > WORLD_WIDTH - FENCE_MARGIN - 50:
 		direction.x = -direction.x
-	if position.y < 0 or position.y > screen_size.y:
+		position.x = clamp(position.x, FENCE_MARGIN + 50, WORLD_WIDTH - FENCE_MARGIN - 50)
+	if position.y < GRASS_TOP + 50 or position.y > WORLD_HEIGHT - 50:
 		direction.y = -direction.y
+		position.y = clamp(position.y, GRASS_TOP + 50, WORLD_HEIGHT - 50)
 
 	if direction.x != 0:
 		sprite.flip_h = direction.x < 0
 
 	wing_timer += delta
-	var wing_scale = 1.0 + sin(wing_timer * 15.0) * 0.05
-	sprite.scale = Vector2(wing_scale, wing_scale)
 
-	sprite.position.y = sin(wing_timer * 3.0 + hover_offset) * 2.0
+	# Calculate current flying height with bobbing
+	current_height = fly_height + sin(wing_timer * 3.0 + hover_offset) * height_variation
+
+	# Wing flapping animation
+	var wing_scale = 1.0 + sin(wing_timer * 15.0) * 0.05
+
+	# Update 2.5D perspective
+	update_perspective(wing_scale)
 
 	if bug_type == "bee":
 		pollination_timer += delta
 		if pollination_timer >= 2.0:
 			pollination_timer = 0.0
 			check_for_flowers()
+
+func update_perspective(wing_scale: float):
+	# Get depth scale based on Y position
+	var depth_scale = DepthManager.get_scale_for_y(global_position.y)
+
+	# Apply perspective and wing animation to sprite
+	sprite.scale = base_sprite_scale * depth_scale * wing_scale
+
+	# Position sprite above shadow based on flying height
+	sprite.position.y = -current_height * depth_scale
+
+	# Shadow configuration
+	var shadow_scale = DepthManager.get_shadow_scale(current_height)
+	shadow.scale = shadow_scale * depth_scale
+	shadow.modulate.a = DepthManager.get_shadow_alpha(current_height)
+	shadow.position = Vector2(current_height * 0.15, 0)  # Slight offset for depth effect
 
 func _on_move_timer_timeout():
 	if randf() < 0.3 / difficulty:

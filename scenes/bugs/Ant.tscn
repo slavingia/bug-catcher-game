@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://ant_scene"]
+[gd_scene load_steps=4 format=3 uid="uid://ant_scene"]
 
 [ext_resource type="Script" path="res://scripts/Bug.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/svg/ant.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/svg/shadow.svg" id="3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
 radius = 16.0
@@ -12,6 +13,14 @@ bug_type = "ant"
 speed = 80.0
 difficulty = 0.5
 points = 5
+fly_height = 5.0
+height_variation = 3.0
+
+[node name="Shadow" type="Sprite2D" parent="."]
+z_index = -1
+modulate = Color(1, 1, 1, 0.5)
+texture = ExtResource("3")
+scale = Vector2(0.5, 0.25)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2")
