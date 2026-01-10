@@ -27,6 +27,7 @@ var swing_target_angle: float = 0.0
 var base_sprite_scale: Vector2 = Vector2.ONE
 
 func _ready():
+	add_to_group("players")
 	net_area.monitoring = false
 	net_sprite.visible = false
 	name_label.text = "Player " + str(player_id)
